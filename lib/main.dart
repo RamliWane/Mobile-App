@@ -1,7 +1,3 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-
 import 'package:flutter/material.dart';
 
 void main() {
@@ -14,140 +10,165 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false, // biar tulisan debug ilang
+      debugShowCheckedModeBanner: false, 
       home: HomePage(),
     );
   }
 }
 
 class HomePage extends StatelessWidget {
-  // Data produk dummy (sementara)
+  HomePage({super.key});
+
   final List<Map<String, dynamic>> products = [
     {
-      "name": "Nikon 600D Mirrorless",
-      "price": 344.99,
-      "image": "https://www.upload.ee/image/18477312/dress_4.png",
-      "recommendations": 201,
+      "name": "Camera Canon",
+      "price": 300.000,
+      "category": "Camera",
+      "recommendations": "10k",
     },
     {
-      "name": "WJPILIS Smart Wrist Watch",
-      "price": 199.99,
-      "image": "https://www.upload.ee/image/18477306/dress_2.png",
-      "recommendations": 184,
+      "name": "Rolex seri 7",
+      "price": 199.000,
+      "category": "electronic",
+      "recommendations": "10k",
     },
     {
-      "name": "Echo Dot Kids Edition",
-      "price": 299.99,
-      "image": "https://www.upload.ee/image/18477335/T_sirt_3.png",
-      "recommendations": 410,
+      "name": "Cassio",
+      "price": 299.000,
+      "category": "Jam tangan",
+      "recommendations": "10k",
     },
     {
-      "name": "Amazon Echo Look",
-      "price": 349.49,
-      "image": "https://www.upload.ee/image/18477309/dress_3.png",
-      "recommendations": 474,
+      "name": "ROG Phone 8",
+      "price": 349.0000,
+      "category": "Smart Device",
+      "recommendations": "10k",
     },
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Bagian AppBar
+      backgroundColor: Colors.grey[300],
       appBar: AppBar(
         backgroundColor: Colors.black,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () {
-            debugPrint("Menu dibuka");
-          },
-        ),
+        leading: const Icon(Icons.arrow_back, color: Colors.white),
         title: Container(
           height: 40,
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(8),
           ),
-          child: TextField(
+          child: const TextField(
             decoration: InputDecoration(
               hintText: "Search",
-              hintStyle: const TextStyle(color: Colors.grey),
+              hintStyle: TextStyle(color: Colors.grey),
               border: InputBorder.none,
-              prefixIcon: const Icon(Icons.search, color: Colors.grey),
+              prefixIcon: Icon(Icons.search, color: Colors.black),
             ),
-            onChanged: (value) {
-              debugPrint("Ketik: $value");
-            },
           ),
         ),
       ),
 
-      // Bagian Body (List Produk)
       body: ListView.builder(
-        itemCount: products.length, // jumlah produk
+        itemCount: products.length,
         itemBuilder: (context, index) {
           final product = products[index];
           return ProductCard(
             name: product["name"],
             price: product["price"],
-            imageUrl: product["image"],
+            category: product["category"],
             recommendations: product["recommendations"],
           );
         },
+      ),
+
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        currentIndex: 0, 
+        selectedItemColor: Colors.black,
+        unselectedItemColor: Colors.grey,
+        items: [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: "Home",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.favorite),
+            label: "Favorite",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.shopping_cart),
+            label: "Cart",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: "Profile",
+          ),
+        ],
       ),
     );
   }
 }
 
-// Widget Card Produk
 class ProductCard extends StatelessWidget {
   final String name;
   final double price;
-  final String imageUrl;
-  final int recommendations;
+  final String category;
+  final String recommendations;
 
   const ProductCard({
     super.key,
     required this.name,
     required this.price,
-    required this.imageUrl,
+    required this.category,
     required this.recommendations,
   });
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: const EdgeInsets.all(10), // jarak antar card
+      margin: const EdgeInsets.all(10),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(15), // sudut tumpul
+        borderRadius: BorderRadius.circular(15),
       ),
-      elevation: 5, // bayangan
+      elevation: 5,
       child: Padding(
-        padding: const EdgeInsets.all(12.0), // jarak dalam card
+        padding: const EdgeInsets.all(16.0),
         child: Row(
           children: [
-            // Gambar Produk
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.network(
-                imageUrl,
-                width: 80,
-                height: 80,
-                fit: BoxFit.cover,
+            Container(
+              width: 80,
+              height: 60,
+              decoration: BoxDecoration(
+                color: Colors.grey[300],
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(
+                _getCategoryIcon(category),
+                size: 40,
+                color: Colors.black,
               ),
             ),
             const SizedBox(width: 15),
-
-            // Detail Produk
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(name,
                       style: const TextStyle(
-                          fontSize: 16, fontWeight: FontWeight.bold)),
+                          fontSize: 14, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 5),
                   Text(
-                    "\$${price.toStringAsFixed(2)}",
+                    category,
+                    style: TextStyle(
+                        fontSize: 14,
+                        color: Colors.grey[600],
+                        fontStyle: FontStyle.italic),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    "Rp ${price.toStringAsFixed(2)}",
                     style: const TextStyle(
                         fontSize: 15,
                         color: Colors.blue,
@@ -172,54 +193,15 @@ class ProductCard extends StatelessWidget {
   }
 }
 
-
-
-// class HomePage extends StatelessWidget {
-//   const HomePage({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: CupertinoNavigationBar(
-//         middle:Center(
-//            child : Image.asset('assets/image/asset_tulisan.jpg',
-//             width: 200, // opsional
-//             height: 200, // opsional
-//            ),
-//         )
-//       ),
-     
-     
-     
-     
-//       // body: ListView(
-//       //   children: [
-//       //     ListTile(
-//       //       leading: CircleAvatar(
-//       //         child: Icon(Icons.person)),
-//       //         title:Text('Ramli'),
-//       //         subtitle : Text('Solutions Architect'),
-//       //        ),
-//       //        Card(
-//       //         child: Padding(
-//       //           padding: const EdgeInsets.all(8.0),
-//       //           child: Row(
-//       //             children: [
-//       //             CircleAvatar(
-//       //               child: Icon(Icons.person)),
-//       //               Padding(
-//       //                 padding: const EdgeInsets.only(right: 8.0,), 
-//       //                  child: Column(
-//       //                   children: [
-//       //                   Text('Ramli'),
-//       //                   Text('Solutions Architect')
-//       //               ])
-//       //             ),
-//       //           ]),
-//       //         )
-//       //        )
-//       //     ],
-//       //   ),
-//     );
-//   }
-// }
+IconData _getCategoryIcon(String category) {
+  switch (category.toLowerCase()) {
+    case 'camera':
+      return Icons.camera_alt;
+    case 'electronic':
+      return Icons.watch;
+    case 'smart device':
+      return Icons.speaker;
+    default:
+      return Icons.shopping_bag;
+  }
+}
